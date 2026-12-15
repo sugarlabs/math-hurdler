@@ -355,11 +355,7 @@ class MathHurdler:
                     elif event.type == pygame.MOUSEBUTTONDOWN:
                         if not self.gameover:
                             for i in range(0, 4):
-                                self.buttons[i].mouse_click(
-                                    pygame.mouse.get_pos(),
-                                    set_answer,
-                                    i
-                                )
+                                self.buttons[i].mouse_click(event, set_answer, i)
 
                 screen_size = screen.get_size()
 
@@ -510,10 +506,7 @@ class MathHurdler:
                     elif event.type == pygame.VIDEORESIZE:
                         pygame.display.set_mode(event.size, pygame.RESIZABLE)
                     elif event.type == pygame.MOUSEBUTTONDOWN:
-                        play_button.mouse_click(
-                            pygame.mouse.get_pos(),
-                            start_game
-                        )
+                        play_button.mouse_click(event, start_game)
 
                 screen_size = screen.get_size()
 

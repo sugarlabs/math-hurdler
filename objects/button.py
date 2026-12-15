@@ -22,8 +22,11 @@ class Button(object):
         surface.blit(self.image, self.rect)
         surface.blit(self.label, self.label_rect)
 
-    def mouse_click(self, mouse, action, *args):
-        if self.rect.collidepoint(mouse):
+    def mouse_click(self, event, action, *args):
+        # Use the coordinates carried by the click event. In Sugar's GTK
+        # event bridge, pygame.mouse.get_pos() can still contain the previous
+        # motion-event position when a button is clicked.
+        if self.rect.collidepoint(event.pos):
             action(*args)
 
     def set_text(self, text):
